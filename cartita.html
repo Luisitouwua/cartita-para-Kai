@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cartita 💌</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background: linear-gradient(#f8e1f4, #ffd6e8);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 💖 CORAZONES FLOTANTES */
+.heart {
+    position: absolute;
+    color: #ff4d88;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    0% {transform: translateY(100vh) scale(0.5); opacity: 0;}
+    50% {opacity: 1;}
+    100% {transform: translateY(-10vh) scale(1.2); opacity: 0;}
+}
+
+/* 💌 CONTENEDOR */
+.contenedor {
+    text-align: center;
+    z-index: 2;
+}
+
+/* SOBRE */
+.sobre {
+    width: 280px;
+    height: 180px;
+    background: #fff;
+    border-radius: 10px;
+    border: 2px solid #d81b60;
+    position: relative;
+    margin: auto;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+/* TAPA DEL SOBRE */
+.tapa {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-bottom: 90px solid #f48fb1;
+    top: 0;
+    left: 0;
+    transform-origin: top;
+    transition: transform 0.8s ease;
+}
+
+/* ANIMACIÓN ABRIR */
+.sobre.abierto .tapa {
+    transform: rotateX(180deg);
+}
+
+/* CORAZÓN CENTRO */
+.corazon {
+    position: absolute;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 26px;
+    color: #d81b60;
+}
+
+/* BOTÓN */
+.boton {
+    margin-top: 20px;
+    padding: 10px 18px;
+    background: #ec407a;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* CARTA */
+.carta {
+    display: none;
+    margin-top: 20px;
+    background: #fff0f5;
+    padding: 20px;
+    max-width: 500px;
+    white-space: pre-wrap;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: aparecer 1s ease;
+}
+
+@keyframes aparecer {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="sobre" id="sobre">
+        <div class="tapa"></div>
+        <div class="corazon">❤</div>
+    </div>
+
+    <button class="boton" onclick="abrirCarta()">Abrir sobre 💌</button>
+
+    <div id="carta" class="carta">
+🌸💌 CARTA ESPECIAL 💌🌸
+
+Querida Kai
+
+quiero decirte que este año me haz hecho super feliz
+pueeees, eres de lo mejor que me ha pasado en la vida
+y por esa misma razòn no queria decirtelo, porque no
+queria perderte, pero despues de pensarlo, dije 
+
+"no pasara nada malo, pues, al fin de cuentas tenemos confianza"
+y admito que sigo teniendo un poco de miedo pero, te lo dire
+ya va 1 mes y medio desde que empece a sentir cosas por ti
+
+al principo pense que estaba confundido, pero, con el paso de los dias
+ya no pensaba que estaba confundido, pues, ahora te estaba pensando a ti
+y sinceramente, eres alguien unico, y eres esa motivacion que hace que
+quiera seguir esforzandome un poco mas de lo normal, kaisito, no tengo palabras
+para decirte lo que siento por ti, y obvio que las tengo, pero mi miedo a perderte
+es mas grande de lo que parece, por eso mismo, solo queria decirte que me gustas
+ya que, si mi amor no es correspondido, no hare incomoda nuestra amistad, o bueno
+
+si es que si quisieras seguir teniendola...
+bueno, el punto es que me gustas ❤️
+
+Con mucho cariño yo mero 💌
+
+✨ "Te amaría de cualquier forma, en cualquier mundo, con cualquier pasado" ✨
+    </div>
+
+</div>
+
+<script>
+
+/* 💌 ABRIR SOBRE */
+function abrirCarta() {
+    document.getElementById("sobre").classList.add("abierto");
+    document.getElementById("carta").style.display = "block";
+}
+
+/* 💖 CORAZONES FLOTANTES */
+function crearCorazon() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(crearCorazon, 300);
+
+</script>
+
+</body>
+</html>
